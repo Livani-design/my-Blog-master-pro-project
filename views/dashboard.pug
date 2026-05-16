@@ -1,0 +1,51 @@
+extends layout
+
+block content
+  .row
+    // Create Blog Form (Visible to all logged-in users)
+    .col-md-4
+      .card.mb-4
+        .card-header.bg-primary.text-white
+          h4 Create a New Blog
+        .card-body
+          form(action="/blogs/add", method="POST")
+            .mb-3
+              label.form-label Title
+              input.form-control(type="text", name="title", required)
+            .mb-3
+              label.form-label Description
+              textarea.form-control(name="description", rows="4", required)
+            button.btn.btn-success.w-100(type="submit") Submit Blog
+
+    // Blog Display List
+    .col-md-8
+      h3 All Blog Submissions
+      if blogs.length == 0
+        p.text-muted No blogs found.
+      else
+        each blog in blogs
+          .card.mb-3
+            .card-body
+              h5.card-title= blog.title
+              p.card-text= blog.description
+              p.text-muted.small Written by: #{blog.author.firstName} #{blog.author.lastName} | Status: 
+                span(class=blog.approveStatus == 'approved' ? 'text-success' : blog.approveStatus == 'pending' ? 'text-warning' : 'text-danger') **#{blog.approveStatus.toUpperCase()}**
+              
+              // Admin Controls (Bonus Task Implementation)
+              if user.role === 'admin'
+                hr
+                .d-flex.justify-content-between.align-items-center
+                  // Update Status Form
+                  form.row.g-2(action=`/blogs/edit/${blog._id}`, method="POST")
+                    .col-auto
+                      select.form-select.form-select-sm(name="approveStatus")
+                        option(value="pending", selected=blog.approveStatus=='pending') Pending
+                        option(value="approved", selected=blog.approveStatus=='approved') Approve
+                        option(value="rejected", selected=blog.approveStatus=='rejected') Reject
+                    .col-auto
+                      button.btn.btn-sm.btn-primary(type="submit") Update
+                  
+                  // Delete Form with Warning Confirmation
+                  form(action=`/blogs/delete/${blog._id}`, method="POST", onsubmit="return confirm('Warning: Are you absolutely sure you want to permanently delete this blog?');")
+                    button.btn.btn-sm.btn-danger(type="submit")
+                      i.fa.fa-trash  Delete

@@ -1,0 +1,82 @@
+extends layout
+
+block content
+  .row.justify-content-center.mt-4
+    .col-md-8.col-lg-6
+      .card.shadow-sm
+        .card-header.bg-success.text-white.text-center.py-3
+          h4.mb-0
+            i.fa.fa-user-plus.me-2
+            | Create Your Account
+        .card-body.p-4
+          
+          form(action="/register", method="POST")
+            .row
+              // First Name
+              .col-md-6.mb-3
+                label.form-label(for="firstName") First Name
+                input#firstName.form-control(
+                  type="text", 
+                  name="firstName", 
+                  placeholder="John", 
+                  required=true
+                )
+              
+              // Last Name
+              .col-md-6.mb-3
+                label.form-label(for="lastName") Last Name
+                input#lastName.form-control(
+                  type="text", 
+                  name="lastName", 
+                  placeholder="Doe", 
+                  required=true
+                )
+            
+            // Email Address
+            .mb-3
+              label.form-label(for="email") Email Address
+              .input-group
+                span.input-group-text
+                  i.fa.fa-envelope.text-muted
+                input#email.form-control(
+                  type="email", 
+                  name="email", 
+                  placeholder="john.doe@example.com", 
+                  required=true
+                )
+            
+            // Password
+            .mb-3
+              label.form-label(for="password") Password
+              .input-group
+                span.input-group-text
+                  i.fa.fa-key.text-muted
+                input#password.form-control(
+                  type="password", 
+                  name="password", 
+                  placeholder="Create a strong password", 
+                  required=true
+                )
+            
+            // Account Role Selection
+            .mb-3
+              label.form-label(for="role") Account Type / Role
+              .input-group
+                span.input-group-text
+                  i.fa.fa-user-shield.text-muted
+                select#role.form-select(name="role", required=true)
+                  option(value="user", selected=true) Standard User (Writer)
+                  option(value="admin") Administrator (Approver)
+            
+            // Register Button
+            .d-grid.gap-2.mt-4
+              button.btn.btn-success.btn-block(type="submit") 
+                | Register Account
+                i.fa.fa-arrow-right.ms-2
+                
+          hr.my-4
+          
+          // Redirect to Login
+          .text-center
+            p.mb-0.text-muted Already have an account? 
+              a.text-decoration-none(href="/login") Sign In here

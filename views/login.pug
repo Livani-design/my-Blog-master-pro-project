@@ -1,0 +1,52 @@
+extends layout
+
+block content
+  .row.justify-content-center.mt-5
+    .col-md-6.col-lg-5
+      .card.shadow-sm
+        .card-header.bg-dark.text-white.text-center.py-3
+          h4.mb-0
+            i.fa.fa-lock.me-2
+            | Login to Blog-Master-Pro
+        .card-body.p-4
+          
+          form(action="/login", method="POST")
+            // Email Input
+            .mb-3
+              label.form-label(for="email") Email Address
+              .input-group
+                span.input-group-text
+                  i.fa.fa-envelope.text-muted
+                input#email.form-control(
+                  type="email", 
+                  name="email", 
+                  placeholder="name@example.com", 
+                  required=true,
+                  autofocus=true
+                )
+            
+            // Password Input
+            .mb-3
+              label.form-label(for="password") Password
+              .input-group
+                span.input-group-text
+                  i.fa.fa-key.text-muted
+                input#password.form-control(
+                  type="password", 
+                  name="password", 
+                  placeholder="Enter your password", 
+                  required=true
+                )
+            
+            // Submit Button
+            .d-grid.gap-2.mt-4
+              button.btn.btn-dark.btn-block(type="submit") 
+                | Sign In
+                i.fa.fa-sign-in-alt.ms-2
+                
+          hr.my-4
+          
+          // Redirect to Registration
+          .text-center
+            p.mb-0.text-muted New to the platform? 
+              a.text-decoration-none(href="/register") Create an account
